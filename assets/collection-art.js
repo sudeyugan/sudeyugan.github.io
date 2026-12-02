@@ -27,7 +27,7 @@
     const symbol=document.createElement('span');symbol.className='collection-action-symbol';symbol.setAttribute('aria-hidden','true');symbol.textContent=theme.icon;
     const label=document.createElement('span');label.textContent=theme.action;action.append(symbol,label);panel.append(action);
     if(item.kind==='novel'){
-      const envelope=document.createElement('div');envelope.className='novel-envelope';envelope.setAttribute('aria-hidden','true');envelope.innerHTML='<span class="envelope-letter">致：<br>还在等入学通知的人</span><span class="envelope-back"></span><span class="envelope-flap"></span><i>H</i>';panel.append(envelope);
+      const envelope=document.createElement('div');envelope.className='novel-envelope';envelope.setAttribute('aria-hidden','true');envelope.innerHTML='<span class="envelope-back"></span><span class="envelope-letter">致：<br><span>还在等</span><span>入学通知的人</span></span><span class="envelope-front"></span><span class="envelope-flap"></span><i>H</i>';panel.append(envelope);
     }
     if(item.kind==='film'){
       const card=document.createElement('div');card.className='library-card';card.setAttribute('aria-hidden','true');card.innerHTML='<span>借 阅 卡</span><small>LOVE LETTER</small><div>书 名 <b>情书</b></div><div>借 阅 人 <i>＿＿＿＿</i></div><em>已借阅</em>';panel.append(card);

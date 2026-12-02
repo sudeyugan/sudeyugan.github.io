@@ -35,14 +35,18 @@
 .hogwarts-window{right:1%;top:-6%;width:63%;height:108%;color:#b19d70;stroke:currentColor;stroke-width:.7;opacity:.35}
 .window-stars{animation:window-glimmer 5s ease-in-out infinite alternate}
 [data-kind=novel] .collection-marginalia{left:6%;top:15%}
-.novel-envelope{position:absolute;right:7.5%;bottom:16%;width:113px;height:59px;z-index:4;rotate:7deg;pointer-events:none;filter:drop-shadow(2px 7px 5px #7c694b22);perspective:500px}
-.envelope-back{position:absolute;inset:0;background:#dfcaa3;border:1px solid #bca17a;clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
-.envelope-flap{position:absolute;inset:0;background:#e7d5b4;clip-path:polygon(0 0,100% 0,50% 57%);transform-origin:top;transition:transform .8s var(--ease);z-index:2}
-.envelope-letter{position:absolute;left:9%;right:9%;top:4%;height:90%;padding:9px 6px;font-size:7px;line-height:1.7;background:#f6efdb;color:#846e4f;transition:translate .8s var(--ease);border:1px solid #cbb98e}
-.novel-envelope>i{position:absolute;left:calc(50% - 10px);top:22px;width:20px;height:20px;border-radius:50%;background:#9b4a3b;color:#d9b584;display:grid;place-items:center;font:italic 11px Georgia;z-index:3;box-shadow:inset 0 0 0 2px #692d2629;transition:opacity .4s}
-[data-kind=novel].is-prop-active .envelope-flap{transform:rotateX(180deg)}
-[data-kind=novel].is-prop-active .envelope-letter{translate:0 -38px}
-[data-kind=novel].is-prop-active .novel-envelope>i{opacity:0}
+.novel-envelope{--letter-lift:46px;position:absolute;right:7.5%;bottom:16%;width:113px;height:59px;z-index:4;rotate:7deg;pointer-events:none;filter:drop-shadow(2px 7px 5px #7c694b22);perspective:500px}
+.envelope-back{position:absolute;inset:0;background:#ceb58b;border:1px solid #bca17a}
+.envelope-front{position:absolute;inset:0;z-index:3;background:#dfcaa3;border:1px solid #bca17a;clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
+/* Move the flap behind the paper when its face is edge-on. */
+.envelope-flap{position:absolute;inset:0;z-index:4;background:#e7d5b4;clip-path:polygon(0 0,100% 0,50% 57%);transform-origin:top;transition:transform .42s ease-in-out .3s,z-index 0s .51s}
+.envelope-letter{position:absolute;z-index:2;left:7%;right:7%;top:2px;height:calc(100% - 4px);padding:6px;font-size:9px;line-height:1.45;background:#f6efdb;color:#694f34;border:1px solid #cbb98e;transition:translate .46s var(--ease)}
+.envelope-letter>span{display:inline-block;white-space:nowrap}
+.novel-envelope>i{position:absolute;left:calc(50% - 10px);top:22px;width:20px;height:20px;border-radius:50%;background:#9b4a3b;color:#d9b584;display:grid;place-items:center;font:italic 11px Georgia;z-index:5;box-shadow:inset 0 0 0 2px #692d2629;transition:opacity .22s .48s}
+[data-kind=novel].is-prop-active .envelope-flap{z-index:1;transform:rotateX(180deg);transition-delay:0s,.21s}
+[data-kind=novel].is-prop-active .envelope-letter{translate:0 calc(-1 * var(--letter-lift));transition-delay:.21s}
+[data-kind=novel].is-prop-active .novel-envelope>i{opacity:0;transition-delay:0s}
+html[data-motion=reduced] .novel-envelope>*{transition:none}
 /* Second Girlfriend: two original volumes, an unsettled thread and a bookmark. */
 .interest-gallery .channel-composition[data-kind=lightnovel]{background:linear-gradient(115deg,#eee1e3,#e9e1e9 65%,#e8e4e8)}
 .interest-gallery .channel-composition[data-kind=lightnovel] .channel-word{display:none}
@@ -168,7 +172,12 @@ html[data-motion=reduced] .collection-ornament *,html[data-motion=reduced] .coll
  .collection-marginalia{font-size:6px;letter-spacing:1px}
  .interest-gallery .channel-composition[data-kind=novel] .channel-word{font-size:29vw;top:12%}
  .interest-gallery .channel-composition[data-kind=novel] .channel-visual{left:57%;top:36%;height:49%;rotate:-4deg}.hp-chamber{left:17%;top:14%;height:43%;rotate:-15deg}.hp-azkaban{left:63%;top:13%;height:44%;rotate:12deg}
- .hogwarts-window{right:-24%;top:-6%;width:120%;height:88%;opacity:.27}.novel-envelope{right:8%;bottom:13%;width:64px;height:37px;rotate:9deg}.envelope-letter{padding:4px 3px;font-size:5px}.novel-envelope>i{width:14px;height:14px;left:calc(50% - 7px);top:15px;font-size:8px}[data-kind=novel].is-prop-active .envelope-letter{translate:0 -27px}
+ .hogwarts-window{right:-24%;top:-6%;width:120%;height:88%;opacity:.27}
+ .interest-gallery .channel-composition[data-kind=novel]{--envelope-width:clamp(74px,20vw,94px)}
+ .interest-gallery .channel-composition[data-kind=novel] .channel-note{width:auto;right:calc(9% + var(--envelope-width) + 12px)}
+ .novel-envelope{--letter-lift:40px;right:8%;bottom:13%;width:var(--envelope-width);height:45px;rotate:7deg}
+ .envelope-letter{padding:4px;font-size:8px;line-height:1.35}
+ .novel-envelope>i{width:16px;height:16px;left:calc(50% - 8px);top:17px;font-size:9px}
  [data-kind=novel] .collection-marginalia{left:6%;top:9%}.action-letter .collection-action-symbol{display:none}
  .interest-gallery .channel-composition[data-kind=lightnovel] .channel-visual{left:65%;top:36%;height:51%;rotate:5deg}.second-cover{left:19%;top:13%;height:46%;rotate:-10deg}.second-number{left:3%;top:0;font-size:170px}.second-number>span{font-size:80px}.relationship-thread{width:110%;height:78%;top:2%;left:-9%}
  [data-kind=lightnovel] .collection-marginalia{top:9%;font-size:6px;left:6%;letter-spacing:0}.reading-bookmark{right:9%;top:10%;font-size:5px;padding:7px 6px 13px}.action-bookmark .collection-action-symbol{display:none}
